@@ -3,149 +3,402 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SCORE ARENA | GRIASTA VIII</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCORE ARENA | GRIASTA</title>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
 <style>
-:root{--bg:#090d1c;--panel:#151e35;--panel2:#202b49;--purple:#9364ff;--cyan:#54e6ed;--gold:#ffd36b;--muted:#9ba7c2;--line:#2b3856}
+:root{
+ --bg:#080c19;
+ --panel:#141d34;
+ --panel2:#202b49;
+ --purple:#9364ff;
+ --cyan:#54e6ed;
+ --gold:#ffd36b;
+ --muted:#9ba7c2;
+ --line:#2b3856;
+}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 10% 0%,#35215c66,transparent 40%),radial-gradient(ellipse at 90% 40%,#07556b33,transparent 35%),var(--bg);color:#f7f8ff;font-family:Outfit,sans-serif}
-.container{max-width:1150px;margin:auto;padding:18px}
-.hero{padding:35px 25px;border:1px solid #57418a;border-radius:23px;background:linear-gradient(120deg,#271b4b,#192d51,#10404f);position:relative;overflow:hidden}
-.hero:after{content:"VIII";position:absolute;right:15px;top:-35px;font-size:180px;font-weight:900;color:#ffffff0a}
-.tag{font-size:11px;letter-spacing:3px;color:var(--cyan);font-weight:800}
-.live{display:inline-flex;align-items:center;gap:8px;background:#153c40;padding:7px 12px;border-radius:30px;font-size:10px;color:#82f6dc;margin-top:17px}
-.dot{width:7px;height:7px;border-radius:50%;background:#5bf2bb;box-shadow:0 0 10px #5bf2bb;animation:pulse 1s infinite}
-@keyframes pulse{50%{opacity:.3}}
-h1{font-size:clamp(32px,6vw,57px);line-height:1.05;margin:15px 0}
-h1 span{color:var(--gold)}
-.hero p{color:#d1d8ea;max-width:590px;font-size:14px}
+body{
+ margin:0;
+ color:#f7f8ff;
+ font-family:'Outfit',sans-serif;
+ background:
+ radial-gradient(ellipse at 10% 0%,#42236b55,transparent 40%),
+ radial-gradient(ellipse at 90% 45%,#07556b33,transparent 40%),
+ var(--bg);
+ min-height:100vh;
+}
+button,input,select{font:inherit}
+.container{max-width:1100px;margin:auto;padding:17px}
+.hidden{display:none!important}
+
+/* INTRO */
+.intro{
+ position:fixed;inset:0;z-index:1000;
+ background:#080c19;
+ display:flex;justify-content:center;align-items:center;
+ flex-direction:column;text-align:center;
+ overflow:hidden;
+ animation:introOut 1s ease 3.1s forwards;
+}
+.intro h1{
+ font-size:clamp(42px,10vw,85px);
+ margin:12px 0;
+ font-weight:900;
+ letter-spacing:-3px;
+ background:linear-gradient(90deg,#fff,#a88aff,#53e5ed,#fff);
+ background-size:200%;
+ -webkit-background-clip:text;
+ color:transparent;
+ animation:shimmer 2s linear infinite;
+}
+.intro p{color:#aebbd4;letter-spacing:4px;font-size:11px}
+.intro-icon{font-size:55px;animation:float 2s infinite}
+.intro-line{
+ width:180px;height:3px;background:#293653;
+ border-radius:20px;overflow:hidden;margin-top:20px
+}
+.intro-line:after{
+ content:"";display:block;height:100%;width:100%;
+ background:linear-gradient(90deg,#9364ff,#54e6ed);
+ transform:translateX(-100%);
+ animation:loading 2.5s ease forwards;
+}
+@keyframes introOut{
+ to{opacity:0;visibility:hidden;pointer-events:none}
+}
+@keyframes loading{to{transform:translateX(0)}}
+@keyframes shimmer{
+ to{background-position:200% center}
+}
+@keyframes float{
+ 50%{transform:translateY(-13px)}
+}
+@keyframes pulse{
+ 50%{opacity:.35}
+}
+@keyframes reveal{
+ from{opacity:0;transform:translateY(30px) scale(.96);filter:blur(8px)}
+ to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+}
+@keyframes glow{
+ 50%{box-shadow:0 0 30px #9364ff77,0 0 55px #54e6ed22}
+}
+@keyframes ring{
+ 0%{transform:scale(.7);opacity:.8}
+ 100%{transform:scale(1.8);opacity:0}
+}
+@keyframes rotate{
+ to{transform:rotate(360deg)}
+}
+
+/* HERO */
+.hero{
+ position:relative;overflow:hidden;
+ padding:35px 25px;
+ border:1px solid #57418a;
+ border-radius:23px;
+ background:linear-gradient(120deg,#271b4b,#192d51,#10404f);
+}
+.hero:after{
+ content:"VIII";position:absolute;right:10px;top:-42px;
+ font-size:180px;font-weight:900;color:#ffffff09;
+}
+.tag{
+ font-size:11px;letter-spacing:3px;
+ color:var(--cyan);font-weight:800;
+}
+.live{
+ display:inline-flex;align-items:center;gap:8px;
+ background:#153c40;padding:7px 12px;
+ border-radius:30px;font-size:10px;
+ color:#82f6dc;margin-top:17px;
+}
+.dot{
+ width:7px;height:7px;border-radius:50%;
+ background:#5bf2bb;box-shadow:0 0 10px #5bf2bb;
+ animation:pulse 1s infinite;
+}
+.hero h1{
+ font-size:clamp(35px,7vw,60px);
+ line-height:1.02;margin:16px 0;
+ letter-spacing:-2px;
+}
+.hero h1 span{color:var(--gold)}
+.hero p{color:#d1d8ea;max-width:600px;font-size:14px;line-height:1.7}
 .date{font-size:11px;color:#aebbd4;margin-top:20px}
-.notice{margin:17px 0;background:#302718;border:1px solid #80622d;color:#ffe4a5;padding:16px;border-radius:14px;font-size:13px;line-height:1.7}
-.notice strong{color:#ffd36b}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin:17px 0}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px}
-.stat small{color:var(--muted);font-size:10px;display:block}
-.stat strong{font-size:25px;display:block;margin-top:5px}
-.cyan{color:var(--cyan)}.gold{color:var(--gold)}.purple{color:#b69aff}
-.heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:27px 0 13px;flex-wrap:wrap}
+
+/* NOTICE */
+.notice{
+ margin:17px 0;
+ background:#302718;border:1px solid #80622d;
+ color:#ffe4a5;padding:16px;border-radius:14px;
+ font-size:12px;line-height:1.8;
+}
+.notice strong{color:var(--gold)}
+
+/* GATE */
+.gate{
+ max-width:540px;margin:35px auto;
+ text-align:center;padding:30px 22px;
+ background:linear-gradient(145deg,#20294a,#10182c);
+ border:1px solid #7050bd;border-radius:24px;
+ animation:glow 3s infinite;
+ position:relative;
+}
+.gate-icon{
+ font-size:58px;display:inline-block;
+ animation:float 3s infinite;
+}
+.gate h2{font-size:25px;margin:14px 0 5px}
+.gate p{color:#aebbd4;font-size:13px;line-height:1.7}
+.gate input,.gate select{
+ display:block;width:100%;margin-top:12px;
+ text-align:center;background:#0c1428;
+ border:1px solid var(--line);border-radius:11px;
+ padding:14px;color:white;outline:none;
+}
+.gate input:focus,.gate select:focus{border-color:var(--cyan)}
+.btn{
+ width:100%;margin-top:15px;padding:15px;
+ border:0;border-radius:12px;
+ background:linear-gradient(100deg,#8955f2,#397ce8);
+ color:white;font-weight:900;
+ cursor:pointer;letter-spacing:1px;
+ transition:.2s;
+}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.15)}
+.btn.secondary{background:#293753}
+#feedback{min-height:23px;color:#ff9fae;font-size:12px;margin-top:10px}
+
+/* RESULT */
+.result-card{
+ position:relative;overflow:hidden;
+ background:linear-gradient(135deg,#322052,#182d50,#10444e);
+ border:1px solid #8b68df;border-radius:24px;
+ padding:28px 18px;text-align:center;
+ margin:24px 0;
+ animation:reveal .8s both,glow 3s infinite;
+}
+.result-card:before{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(110deg,transparent 30%,#ffffff12 50%,transparent 70%);
+ background-size:200% 100%;
+ animation:shimmer 4s linear infinite;
+ pointer-events:none;
+}
+.result-label{
+ font-size:11px;letter-spacing:4px;
+ color:#c5b4ff;font-weight:800;
+}
+.result-number{
+ font-size:clamp(70px,16vw,105px);
+ font-weight:900;color:var(--gold);
+ text-shadow:0 0 30px #ffd36b88;
+ margin:8px 0;
+ animation:reveal .8s .2s both;
+}
+.result-name{font-size:19px;font-weight:800;margin:12px 0}
+.result-meta{font-size:11px;color:#c5d1eb}
+.result-note{color:#ffdc9a;font-size:11px;margin-top:16px}
+.result-status{
+ display:inline-block;background:#ffffff13;
+ padding:7px 12px;border-radius:20px;
+ font-size:11px;margin-top:12px;
+}
+
+/* LEADERBOARD */
+.heading{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:10px;
+ margin:27px 0 13px;flex-wrap:wrap;
+}
 .heading h2{font-size:20px;margin:0}
-.heading small{color:var(--muted);font-size:11px}
+.heading small{color:var(--muted);font-size:10px}
 .board{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
-.player{background:linear-gradient(145deg,#202b49,#131a2e);border:1px solid var(--line);border-radius:17px;text-align:center;padding:18px 8px;overflow-wrap:anywhere}
-.player.first{border-color:#a17e3f;background:linear-gradient(145deg,#42351e,#20243a)}
-.medal{font-size:33px}
-.rank{font-size:10px;color:var(--cyan);letter-spacing:2px;font-weight:800;margin-top:5px}
+.player{
+ background:linear-gradient(145deg,#202b49,#131a2e);
+ border:1px solid var(--line);border-radius:17px;
+ text-align:center;padding:18px 8px;overflow-wrap:anywhere;
+}
+.player.first{
+ border-color:#a17e3f;
+ background:linear-gradient(145deg,#42351e,#20243a);
+}
+.medal{font-size:35px}
+.rank{
+ font-size:10px;color:var(--cyan);
+ letter-spacing:2px;font-weight:800;margin-top:5px;
+}
 .player h3{font-size:13px;margin:10px 0 4px}
 .player small{color:var(--muted);font-size:10px}
 .score{font-size:36px;font-weight:900;color:var(--gold);margin-top:7px}
 .tabs{display:flex;gap:7px;overflow-x:auto;padding-bottom:10px}
-.tab{background:var(--panel);border:1px solid var(--line);border-radius:25px;padding:9px 15px;color:#c3cce0;white-space:nowrap;cursor:pointer;font-weight:700;font-size:12px}
+.tab{
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:25px;padding:9px 15px;
+ color:#c3cce0;white-space:nowrap;
+ cursor:pointer;font-weight:700;font-size:12px;
+}
 .tab.active{background:var(--purple);color:white;border-color:var(--purple)}
-.classboard{background:#121b30;border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:15px}
+.classboard{
+ background:#121b30;border:1px solid var(--line);
+ border-radius:16px;padding:15px;margin-bottom:15px;
+}
 .classboard h3{font-size:15px;margin:0 0 10px}
-.mini{display:grid;grid-template-columns:35px 1fr auto;align-items:center;gap:8px;padding:11px 0;border-top:1px solid var(--line)}
+.mini{
+ display:grid;grid-template-columns:35px 1fr auto;
+ align-items:center;gap:8px;
+ padding:11px 0;border-top:1px solid var(--line);
+}
 .mini .num{font-size:19px}
 .mini b{font-size:12px}
 .mini small{display:block;color:var(--muted);font-size:10px}
 .mini strong{font-size:19px;color:var(--cyan)}
-.search{display:grid;grid-template-columns:1fr 175px;gap:9px;margin:14px 0}
-input,select{width:100%;padding:13px;border:1px solid var(--line);border-radius:11px;background:#141e34;color:white;font:inherit;outline:none}
-input:focus,select:focus{border-color:var(--cyan)}
-.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
-table{border-collapse:collapse;width:100%;min-width:650px}
-th,td{padding:12px 13px;text-align:left;border-bottom:1px solid var(--line);font-size:12px}
-th{background:#1d2944;color:var(--cyan)}
-tr:hover td{background:#1b2740}
-.scorecell{font-size:16px;font-weight:900;color:var(--gold)}
-.pill{display:inline-block;padding:4px 9px;border-radius:20px;font-size:10px;background:#153e35;color:#7ce6b4;font-weight:700}
-.pill.pending{background:#45331c;color:#ffda8b}
-.pill.below{background:#48252e;color:#ff9ba7}
-.empty{text-align:center;padding:25px;color:var(--muted)}
-.info{background:#151e35;border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:18px;font-size:12px;color:#c1cbe0;line-height:1.8}
+
+/* INFO */
+.info{
+ background:#151e35;border:1px solid var(--line);
+ border-radius:14px;padding:16px;margin-top:20px;
+ font-size:12px;color:#c1cbe0;line-height:1.9;
+}
 footer{text-align:center;color:var(--muted);font-size:10px;padding:32px 10px}
+.hidden{display:none!important}
+
 @media(max-width:650px){
  .container{padding:12px}
- .stats{grid-template-columns:repeat(2,1fr)}
+ .hero{padding:27px 18px}
+ .hero:after{font-size:130px}
  .board{gap:6px}
- .player{padding:12px 5px}
+ .player{padding:12px 4px}
  .player h3{font-size:10px}
  .score{font-size:28px}
- .medal{font-size:26px}
- .search{grid-template-columns:1fr}
- .hero{padding:28px 18px}
+ .medal{font-size:27px}
 }
 </style>
 </head>
+
 <body>
+
+<!-- OPENING ANIMATION -->
+<div class="intro" id="intro">
+ <div class="intro-icon">🏆</div>
+ <h1>SCORE ARENA</h1>
+ <p>GRIASTA · INFORMATIKA GRADE VIII</p>
+ <div class="intro-line"></div>
+ <p style="font-size:9px;letter-spacing:2px">PREPARING YOUR EXPERIENCE</p>
+</div>
+
 <div class="container">
 
 <header class="hero">
  <div class="tag">SMP PGRI 8 DENPASAR · GRIASTA</div>
- <div><span class="live"><i class="dot"></i> HASIL UJIAN TELAH DIRILIS</span></div>
+ <div>
+  <span class="live"><i class="dot"></i> EXAM RESULT RELEASED</span>
+ </div>
  <h1>SCORE <span>ARENA</span><br>GRADE VIII</h1>
- <p>One examination. Hundreds of dreams. Who will rise to the top? Temukan hasil ujian Informatika dan lihat persaingan prestasi angkatan VIII!</p>
+ <p>
+  One examination. Hundreds of dreams.
+  Who will rise to the top?
+  Temukan hasil ujianmu dan ungkap persaingan
+  prestasi angkatan VIII!
+ </p>
  <div class="date">INFORMATIKA · 27 NOVEMBER 2026</div>
 </header>
 
 <div class="notice">
  <strong>⚠ PENGUMUMAN REMEDIAL — MASIH DALAM PROSES</strong><br>
- Penentuan peserta didik yang perlu mengikuti remedial atau tidak masih dalam proses rekapitulasi. Nilai yang ditampilkan merupakan hasil ujian, bukan keputusan remedial. Penentuan remedial mempertimbangkan keseluruhan komponen nilai, yaitu tugas, kuis, ulangan harian, STS, dan SAS. Mohon menunggu pengumuman resmi selanjutnya.
+ Penentuan peserta didik yang perlu mengikuti remedial atau tidak masih dalam proses rekapitulasi. Nilai yang ditampilkan merupakan hasil ujian dan belum menjadi keputusan remedial. Penentuan remedial mempertimbangkan keseluruhan komponen penilaian, yaitu tugas, kuis, ulangan harian, STS, dan SAS. Mohon menunggu pengumuman resmi selanjutnya.
 </div>
 
-<div class="stats">
- <div class="stat"><small>TOTAL SISWA</small><strong class="cyan" id="total">0</strong></div>
- <div class="stat"><small>NILAI TERINPUT</small><strong class="gold" id="graded">0</strong></div>
- <div class="stat"><small>BELUM ADA NILAI</small><strong class="purple" id="pending">0</strong></div>
- <div class="stat"><small>KKM INFORMATIKA</small><strong>82</strong></div>
+<!-- LOGIN / SEARCH -->
+<div class="gate" id="gate">
+ <div class="gate-icon">🔐</div>
+ <div class="tag">YOUR RESULT IS WAITING</div>
+ <h2>UNLOCK YOUR SCORE</h2>
+ <p>
+  Masukkan identitas peserta untuk membuka hasil ujianmu.
+  Pastikan NIS dan kelas yang dimasukkan benar.
+ </p>
+
+ <input id="nisInput" placeholder="MASUKKAN NIS" inputmode="numeric">
+
+ <select id="classInput">
+  <option value="">PILIH KELAS</option>
+  <option>EC. 8.1</option>
+  <option>EC. 8.2</option>
+  <option>EC. 8.3</option>
+  <option>8.4</option>
+  <option>8.5</option>
+  <option>8.6</option>
+  <option>8.7</option>
+  <option>8.8</option>
+ </select>
+
+ <button class="btn" onclick="unlockScore()">UNLOCK MY SCORE ✨</button>
+ <div id="feedback"></div>
+ <p style="font-size:10px;margin-top:15px">
+  INFORMATIKA · GRADE VIII · 2026
+ </p>
 </div>
 
-<div class="heading">
- <h2>🏆 GRAND LEADERBOARD</h2>
- <small>TOP 3 SELURUH ANGKATAN VIII</small>
-</div>
-<div class="board" id="grand"></div>
+<!-- PERSONAL RESULT -->
+<div id="personalResult" class="hidden"></div>
 
-<div class="heading">
- <h2>⚡ CLASS CHAMPIONS</h2>
- <small>TOP 3 SETIAP KELAS</small>
+<!-- LEADERBOARD LOCK -->
+<div id="leaderLock" class="gate hidden">
+ <div class="gate-icon">🏆</div>
+ <h2>THE RANKING IS LOCKED</h2>
+ <p>
+  Hasil ujianmu sudah ditemukan!
+  Sekarang saatnya mengungkap siapa yang berhasil
+  menduduki posisi teratas.
+ </p>
+ <button class="btn" onclick="showLeaderboard()">
+  REVEAL THE LEADERBOARD 🔥
+ </button>
 </div>
-<div class="tabs" id="tabs"></div>
-<div id="classBoard"></div>
 
-<div class="heading">
- <h2>🔎 STUDENT SCORE CHECK</h2>
- <small>CARI HASIL UJIANMU</small>
-</div>
-<div class="search">
- <input id="query" placeholder="Cari nama, NIS, atau nomor peserta...">
- <select id="filter"><option value="">Semua kelas</option></select>
-</div>
-<div class="tablebox">
- <table>
- <thead><tr><th>NO.</th><th>NAMA PESERTA</th><th>KELAS</th><th>NIS</th><th>NILAI</th><th>KETERANGAN</th></tr></thead>
- <tbody id="results"></tbody>
- </table>
+<!-- LEADERBOARD -->
+<div id="leaderArea" class="hidden">
+ <div class="heading">
+  <h2>🏆 GRAND LEADERBOARD</h2>
+  <small>TOP 3 SELURUH ANGKATAN VIII</small>
+ </div>
+ <div class="board" id="grand"></div>
+
+ <div class="heading">
+  <h2>⚡ CLASS CHAMPIONS</h2>
+  <small>TOP 3 SETIAP KELAS</small>
+ </div>
+ <div class="tabs" id="tabs"></div>
+ <div id="classBoard"></div>
 </div>
 
 <div class="info">
  <strong style="color:var(--cyan)">INFORMASI PENTING</strong><br>
- • Leaderboard disusun berdasarkan nilai ujian yang tersedia.<br>
- • Peringkat dihitung otomatis. Jika terdapat nilai sama, peserta memperoleh peringkat yang sama.<br>
+ • Nilai hanya ditampilkan setelah pencarian identitas berhasil.<br>
+ • Leaderboard baru dapat dibuka setelah siswa menemukan nilainya.<br>
+ • Peringkat dihitung berdasarkan nilai ujian yang tersedia.<br>
+ • Jika terdapat nilai sama, peserta memperoleh peringkat yang sama.<br>
  • Nilai di bawah KKM bukan keputusan otomatis remedial.<br>
- • Peserta yang belum memiliki nilai tetap tercatat dalam daftar siswa.<br>
- • Keputusan remedial akan diumumkan setelah seluruh komponen penilaian diperiksa.
+ • Keputusan remedial akan diumumkan setelah seluruh komponen nilai diperiksa.
 </div>
 
 <footer>
-GRIASTA SCORE ARENA · INFORMATIKA GRADE VIII<br>
-LEARN · COMPETE · ACHIEVE
+ GRIASTA SCORE ARENA · INFORMATIKA GRADE VIII<br>
+ LEARN · COMPETE · ACHIEVE
 </footer>
 </div>
 
 <script>
-// FORMAT DATA: KELAS|NIS|NAMA|NILAI
-// Tanda - berarti nilai belum tersedia.
+
+// =====================================================
+// DATABASE SISWA
+// FORMAT: KELAS|NIS|NAMA|NILAI
+// "-" = BELUM ADA NILAI
+// =====================================================
 
 const rawData = `
 EC. 8.1|6531|Andrea Victoria Kaunang|66
@@ -429,28 +682,39 @@ EC. 8.3|6602|Zahraa Asrafunissa De Nato|-
 8.8|6803|Viola Octavia Putrie|90
 `;
 
-const students=rawData.trim().split(/\n/)
- .map(line=>line.trim()).filter(Boolean)
+// =====================================================
+// DATABASE ENGINE
+// =====================================================
+
+const students=rawData.trim().split(/\r?\n/)
+ .map(x=>x.trim()).filter(Boolean)
  .map(line=>{
   const [kelas,nis,nama,nilai]=line.split("|");
-  return {kelas,nis,nama,nilai:nilai==="-"?"":Number(nilai)};
+  return {
+   kelas,nis,nama,
+   nilai:nilai==="-"?"":Number(nilai)
+  };
  });
 
 const classes=[...new Set(students.map(s=>s.kelas))];
+const medals={1:"🥇",2:"🥈",3:"🥉"};
 let activeClass=classes[0];
-const medals=["🥇","🥈","🥉"];
+let verifiedStudent=null;
 
-function escapeHTML(s){
- return String(s??"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",
+  '"':"&quot;","'":"&#39;"
  }[c]));
 }
 
-// Sistem peringkat kompetisi: 1, 2, 2, 3.
+// COMPETITION RANKING: 1, 2, 2, 4
 function ranked(list){
- const sorted=[...list].filter(s=>s.nilai!=="")
+ const sorted=list.filter(s=>s.nilai!=="")
  .sort((a,b)=>b.nilai-a.nilai||a.nama.localeCompare(b.nama));
+
  let previous=null,rank=0;
+
  return sorted.map((s,i)=>{
   if(s.nilai!==previous)rank=i+1;
   previous=s.nilai;
@@ -462,44 +726,163 @@ function topThree(list){
  return ranked(list).filter(s=>s.rank<=3);
 }
 
-function renderStats(){
- const graded=students.filter(s=>s.nilai!=="").length;
- document.getElementById("total").textContent=students.length;
- document.getElementById("graded").textContent=graded;
- document.getElementById("pending").textContent=students.length-graded;
+// =====================================================
+// PERSONAL RESULT
+// =====================================================
+
+function unlockScore(){
+ const nis=document.getElementById("nisInput").value.trim();
+ const kelas=document.getElementById("classInput").value;
+ const feedback=document.getElementById("feedback");
+
+ if(!nis||!kelas){
+  feedback.textContent="⚠ Masukkan NIS dan pilih kelas.";
+  return;
+ }
+
+ const student=students.find(s=>
+  s.nis===nis&&s.kelas===kelas
+ );
+
+ if(!student){
+  feedback.textContent="❌ Data tidak ditemukan. Periksa kembali NIS dan kelas.";
+  return;
+ }
+
+ verifiedStudent=student;
+
+ const score=student.nilai;
+ const classRank=score===""?null:
+  ranked(students.filter(s=>s.kelas===kelas))
+  .find(s=>s.nis===nis)?.rank;
+
+ document.getElementById("gate").classList.add("hidden");
+
+ const result=document.getElementById("personalResult");
+ result.classList.remove("hidden");
+
+ result.innerHTML=`
+ <div class="result-card">
+  <div class="result-label">YOUR EXAM RESULT</div>
+  <div style="font-size:45px;margin:15px">🎓</div>
+  <div class="result-name">${escapeHTML(student.nama)}</div>
+  <div class="result-meta">
+   ${escapeHTML(student.kelas)} · NIS ${escapeHTML(student.nis)}
+  </div>
+
+  <div class="result-number">
+   ${score===""?"—":score}
+  </div>
+
+  <div class="result-status">
+   ${score===""?"NILAI BELUM TERSEDIA":"HASIL UJIAN TERCATAT"}
+  </div>
+
+  <div style="margin-top:20px;color:#d5dcef;font-size:12px">
+   ${score===""?"Peringkat belum tersedia":
+   "PERINGKAT KELAS: "+classRank}
+  </div>
+
+  <div class="result-note">
+   STATUS REMEDIAL: MASIH DALAM PROSES
+  </div>
+ </div>
+
+ <button class="btn" onclick="openRanking()">
+  🔥 BUKA RAHASIA LEADERBOARD
+ </button>
+
+ <button class="btn secondary" onclick="location.reload()">
+  KEMBALI KE HALAMAN AWAL
+ </button>
+ `;
+
+ window.scrollTo({top:0,behavior:"smooth"});
 }
+
+// =====================================================
+// UNLOCK LEADERBOARD
+// =====================================================
+
+function openRanking(){
+ if(!verifiedStudent)return;
+
+ document.getElementById("leaderLock").classList.remove("hidden");
+
+ document.getElementById("leaderLock").scrollIntoView({
+  behavior:"smooth",block:"center"
+ });
+}
+
+function showLeaderboard(){
+ if(!verifiedStudent)return;
+
+ document.getElementById("leaderLock").classList.add("hidden");
+
+ const area=document.getElementById("leaderArea");
+ area.classList.remove("hidden");
+
+ renderGrand();
+ renderTabs();
+ renderClass();
+
+ area.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+// =====================================================
+// GRAND LEADERBOARD
+// =====================================================
 
 function renderGrand(){
  const top=topThree(students);
- document.getElementById("grand").innerHTML=top.map((s,i)=>`
- <div class="player ${s.rank===1?'first':''}">
-  <div class="medal">${medals[s.rank-1]}</div>
+
+ document.getElementById("grand").innerHTML=
+ top.map(s=>`
+ <div class="player ${s.rank===1?"first":""}">
+  <div class="medal">${medals[s.rank]}</div>
   <div class="rank">RANK ${s.rank}</div>
   <h3>${escapeHTML(s.nama)}</h3>
   <small>${escapeHTML(s.kelas)}</small>
   <div class="score">${s.nilai}</div>
- </div>`).join("");
+ </div>
+ `).join("");
 }
 
+// =====================================================
+// CLASS LEADERBOARD
+// =====================================================
+
 function renderTabs(){
- document.getElementById("tabs").innerHTML=classes.map(c=>`
- <button class="tab ${activeClass===c?'active':''}"
- onclick="selectClass('${c}')">${c}</button>`).join("");
+ document.getElementById("tabs").innerHTML=
+ classes.map(c=>`
+ <button class="tab ${activeClass===c?"active":""}"
+ onclick="selectClass('${c}')">
+ ${c}
+ </button>
+ `).join("");
 }
 
 function renderClass(){
- const list=topThree(students.filter(s=>s.kelas===activeClass));
+ const list=topThree(
+  students.filter(s=>s.kelas===activeClass)
+ );
+
  document.getElementById("classBoard").innerHTML=`
  <div class="classboard">
- <h3>🏆 CLASS LEADERBOARD — ${activeClass}</h3>
- ${list.map(s=>`
- <div class="mini">
-  <div class="num">${medals[s.rank-1]}</div>
-  <div><b>${escapeHTML(s.nama)}</b>
-  <small>RANK ${s.rank} · ${escapeHTML(s.kelas)}</small></div>
-  <strong>${s.nilai}</strong>
- </div>`).join("")}
- </div>`;
+  <h3>🏆 CLASS LEADERBOARD — ${activeClass}</h3>
+
+  ${list.map(s=>`
+   <div class="mini">
+    <div class="num">${medals[s.rank]}</div>
+    <div>
+     <b>${escapeHTML(s.nama)}</b>
+     <small>RANK ${s.rank} · ${escapeHTML(s.kelas)}</small>
+    </div>
+    <strong>${s.nilai}</strong>
+   </div>
+  `).join("")}
+ </div>
+ `;
 }
 
 function selectClass(c){
@@ -508,42 +891,14 @@ function selectClass(c){
  renderClass();
 }
 
-function renderResults(){
- const q=document.getElementById("query").value.toLowerCase().trim();
- const cl=document.getElementById("filter").value;
- const list=students.filter(s=>
- (!cl||s.kelas===cl)&&
- [s.nama,s.nis,s.kelas].join(" ").toLowerCase().includes(q)
- );
- document.getElementById("results").innerHTML=list.length?list.map((s,i)=>{
-  const status=s.nilai===""?
-   '<span class="pill pending">BELUM ADA NILAI</span>':
-   s.nilai>=82?
-   '<span class="pill">NILAI TERSEDIA</span>':
-   '<span class="pill below">DI BAWAH KKM</span>';
-  return `<tr>
-   <td>${i+1}</td>
-   <td><b>${escapeHTML(s.nama)}</b></td>
-   <td>${escapeHTML(s.kelas)}</td>
-   <td>${escapeHTML(s.nis)}</td>
-   <td class="scorecell">${s.nilai===""?"—":s.nilai}</td>
-   <td>${status}</td>
-  </tr>`;
- }).join(""):'<tr><td colspan="6" class="empty">Data siswa tidak ditemukan.</td></tr>';
-}
+// =====================================================
+// KEYBOARD INTERACTION
+// =====================================================
 
-document.getElementById("filter").innerHTML=
- '<option value="">Semua kelas</option>'+
- classes.map(c=>`<option value="${c}">${c}</option>`).join("");
+document.getElementById("nisInput").addEventListener("keydown",e=>{
+ if(e.key==="Enter")unlockScore();
+});
 
-document.getElementById("query").addEventListener("input",renderResults);
-document.getElementById("filter").addEventListener("change",renderResults);
-
-renderStats();
-renderGrand();
-renderTabs();
-renderClass();
-renderResults();
 </script>
 </body>
 </html>
