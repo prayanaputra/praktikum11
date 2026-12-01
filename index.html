@@ -7,218 +7,74 @@
 <title>Remedial Checker | Griasta</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
-
-:root {
-  --bg:#090816;
-  --panel:#151329;
-  --panel2:#1d1936;
-  --purple:#8b5cf6;
-  --pink:#d946ef;
-  --gold:#fbbf24;
-  --white:#f8f7ff;
-  --muted:#aaa5c0;
-  --green:#22c55e;
-  --red:#fb7185;
-}
 *{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:var(--white);
- font-family:Inter,Arial,sans-serif;min-height:100vh;
-}
-body:before{
- content:"";position:fixed;inset:0;z-index:-1;
- background:
- radial-gradient(ellipse at 10% 0%,#51218a55,transparent 40%),
- radial-gradient(ellipse at 90% 25%,#a21caf30,transparent 35%),
- radial-gradient(ellipse at 50% 100%,#312e8150,transparent 45%);
-}
-.container{max-width:1050px;margin:auto;padding:22px 17px 55px}
-.header{
- display:flex;align-items:center;justify-content:space-between;
- gap:12px;margin-bottom:35px;
-}
+body{margin:0;background:#090816;color:#f8f7ff;font-family:Inter,sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 10% 0%,#51218a66,transparent 40%),radial-gradient(ellipse at 90% 25%,#a21caf35,transparent 35%),radial-gradient(ellipse at 50% 100%,#312e8150,transparent 45%)}
+.container{max-width:1000px;margin:auto;padding:22px 16px 45px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:38px}
 .brand{display:flex;align-items:center;gap:12px}
-.logo{
- width:46px;height:46px;border-radius:15px;
- background:linear-gradient(135deg,#8b5cf6,#d946ef);
- display:grid;place-items:center;font-size:23px;
- box-shadow:0 5px 25px #8b5cf655;
-}
-.brand strong{display:block;font-size:14px;letter-spacing:1px}
-.brand small{color:var(--muted);font-size:10px;letter-spacing:1px}
-.year{
- border:1px solid #ffffff20;border-radius:30px;
- padding:8px 12px;color:#d8b4fe;font-size:10px;
- font-weight:800;letter-spacing:1px;
-}
-.hero{text-align:center;margin-bottom:28px;animation:up .7s ease}
-.eyebrow{
- display:inline-block;padding:8px 14px;border-radius:30px;
- color:#e9d5ff;background:#8b5cf622;
- border:1px solid #a78bfa45;font-size:10px;
- font-weight:800;letter-spacing:2px;
-}
-h1{
- font-size:clamp(29px,7vw,57px);line-height:1.08;
- margin:20px 0 10px;font-weight:900;letter-spacing:-2px;
-}
-h1 span{
- background:linear-gradient(90deg,#c4b5fd,#e879f9,#fbbf24);
- -webkit-background-clip:text;color:transparent;
-}
-.hero p{color:var(--muted);font-size:12px;line-height:1.8}
-.divider{
- width:80px;height:3px;border-radius:5px;
- margin:20px auto;background:linear-gradient(90deg,#8b5cf6,#ec4899,#fbbf24);
-}
-.stats{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:12px;margin:25px 0;
-}
-.stat{
- background:linear-gradient(145deg,#1b1834,#111022);
- border:1px solid #ffffff12;border-radius:18px;padding:17px;
-}
-.stat .icon{font-size:20px;margin-bottom:13px}
+.logo{width:45px;height:45px;border-radius:15px;background:linear-gradient(135deg,#8b5cf6,#d946ef);display:grid;place-items:center;font-size:23px}
+.brand b{display:block;font-size:14px;letter-spacing:1px}
+.brand small{color:#aaa5c0;font-size:9px;letter-spacing:1px}
+.year{font-size:10px;color:#d8b4fe;border:1px solid #a78bfa55;border-radius:30px;padding:9px 13px}
+.hero{text-align:center;margin-bottom:30px}
+.eyebrow{display:inline-block;padding:8px 14px;border-radius:30px;color:#e9d5ff;background:#8b5cf622;border:1px solid #a78bfa45;font-size:10px;font-weight:800;letter-spacing:2px}
+h1{font-size:clamp(32px,7vw,58px);line-height:1.05;margin:20px 0 10px;font-weight:900;letter-spacing:-2px}
+h1 span{background:linear-gradient(90deg,#c4b5fd,#e879f9,#fbbf24);-webkit-background-clip:text;color:transparent}
+.hero p{color:#aaa5c0;font-size:11px;line-height:1.8}
+.divider{width:75px;height:3px;border-radius:5px;margin:20px auto;background:linear-gradient(90deg,#8b5cf6,#ec4899,#fbbf24)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin:25px 0}
+.stat{background:linear-gradient(145deg,#1b1834,#111022);border:1px solid #ffffff15;border-radius:17px;padding:17px}
+.stat .ico{font-size:20px;margin-bottom:12px}
 .stat strong{display:block;font-size:27px;font-weight:900}
-.stat small{color:var(--muted);font-size:10px}
+.stat small{color:#aaa5c0;font-size:9px}
 .stat:nth-child(1) strong{color:#c4b5fd}
 .stat:nth-child(2) strong{color:#fb7185}
 .stat:nth-child(3) strong{color:#4ade80}
-.main{
- background:#151329eF;border:1px solid #ffffff17;
- border-radius:24px;padding:23px;
- box-shadow:0 20px 70px #0005;
-}
+.main{background:#151329;border:1px solid #ffffff17;border-radius:23px;padding:23px;box-shadow:0 20px 70px #0005}
 .section-title{font-size:16px;font-weight:800;margin-bottom:6px}
-.subtitle{font-size:11px;color:var(--muted);margin-bottom:22px}
-.searchbox{
- display:flex;align-items:center;gap:10px;
- border:1px solid #ffffff20;background:#0d0b1b;
- border-radius:15px;padding:0 15px;
- transition:.2s;
-}
-.searchbox:focus-within{border-color:#a78bfa;box-shadow:0 0 0 3px #8b5cf622}
-.searchbox input{
- background:transparent;border:0;outline:0;color:white;
- width:100%;padding:17px 0;font-size:13px;
-}
-.searchbox input::placeholder{color:#77718e}
-.filters{display:flex;gap:9px;margin:13px 0 22px;flex-wrap:wrap}
-select{
- flex:1;min-width:140px;background:#211c3a;
- border:1px solid #ffffff20;color:white;
- padding:12px;border-radius:11px;font-size:11px;outline:none;
-}
-button{
- border:0;cursor:pointer;font-family:inherit;
- transition:.2s;
-}
-.clear{
- background:#30294c;color:#ddd6fe;padding:12px 16px;
- border-radius:11px;font-size:11px;font-weight:700;
-}
-.clear:hover{background:#493c70}
-.result-area{min-height:140px}
-.empty{text-align:center;padding:35px 10px;color:var(--muted)}
-.empty .big{font-size:40px;margin-bottom:12px}
-.empty strong{display:block;color:white;margin-bottom:8px}
-.result{
- border-radius:18px;padding:22px;
- animation:up .45s ease;
- border:1px solid #ffffff20;
-}
-.result.success{
- background:linear-gradient(135deg,#123d2b,#11271f);
- border-color:#22c55e55;
-}
-.result.fail{
- background:linear-gradient(135deg,#451b35,#2a172e);
- border-color:#fb718555;
-}
-.result.pending{background:#29233b;border-color:#fbbf2455}
-.result-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.status-icon{
- width:52px;height:52px;border-radius:17px;
- display:grid;place-items:center;font-size:25px;
- background:#ffffff12;
-}
-.status-tag{
- padding:8px 12px;border-radius:30px;
- font-size:10px;font-weight:900;letter-spacing:1px;
- background:#ffffff15;
-}
-.result h2{font-size:25px;margin:19px 0 8px;letter-spacing:-1px}
-.result p{font-size:12px;color:#ddd;line-height:1.7;margin:0}
-.info{
- display:grid;grid-template-columns:1fr 1fr;
- gap:10px;margin-top:20px;
-}
-.info div{background:#0002;border-radius:12px;padding:12px}
+.subtitle{font-size:11px;color:#aaa5c0;margin-bottom:20px}
+.search{display:flex;align-items:center;gap:10px;background:#0d0b1b;border:1px solid #ffffff20;border-radius:14px;padding:0 15px}
+.search:focus-within{border-color:#a78bfa;box-shadow:0 0 0 3px #8b5cf622}
+.search input{width:100%;padding:17px 0;background:transparent;border:0;outline:0;color:white;font-size:13px}
+.search input::placeholder{color:#77718e}
+.filters{display:flex;gap:10px;margin:13px 0 22px}
+select,.reset{background:#211c3a;border:1px solid #ffffff20;color:white;padding:12px;border-radius:10px;font-size:11px}
+select{flex:1;min-width:0}
+.reset{cursor:pointer;background:#30294c;font-weight:700}
+.result{border-radius:17px;padding:21px;animation:up .4s ease;margin-bottom:12px}
+.success{background:linear-gradient(135deg,#123d2b,#11271f);border:1px solid #22c55e55}
+.fail{background:linear-gradient(135deg,#451b35,#2a172e);border:1px solid #fb718555}
+.pending{background:#29233b;border:1px solid #fbbf2455}
+.top{display:flex;justify-content:space-between;align-items:center}
+.status-icon{width:49px;height:49px;border-radius:16px;background:#ffffff12;display:grid;place-items:center;font-size:25px}
+.tag{padding:8px 12px;border-radius:30px;background:#ffffff15;font-size:10px;font-weight:900}
+.result h2{font-size:23px;margin:17px 0 8px}
+.result p{font-size:11px;color:#e1dce9;line-height:1.8;margin:0}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:18px}
+.info div{background:#0002;border-radius:11px;padding:12px}
 .info small{display:block;color:#c5b9d8;font-size:9px;margin-bottom:6px}
-.info strong{font-size:12px;overflow-wrap:anywhere}
-.note{
- margin-top:17px;padding:13px;border-radius:12px;
- background:#ffffff0c;font-size:10px;line-height:1.8;color:#e0d8ed;
-}
-.rules{
- display:grid;grid-template-columns:1fr 1fr;
- gap:12px;margin-top:18px;
-}
-.rule{
- border:1px solid #ffffff15;background:#ffffff06;
- border-radius:14px;padding:16px;
-}
-.rule strong{display:block;font-size:12px;margin-bottom:7px}
-.rule small{font-size:10px;color:var(--muted);line-height:1.7}
-.footer{text-align:center;padding:28px 5px;color:#77718e;font-size:10px;line-height:2}
-.footer b{color:#c4b5fd;letter-spacing:1px}
-.admin{
- margin-top:22px;background:#111022;
- border:1px solid #ffffff15;border-radius:17px;padding:17px;
-}
-.admin summary{cursor:pointer;font-size:12px;font-weight:800;color:#c4b5fd}
-textarea{
- width:100%;height:145px;margin-top:15px;
- background:#090816;color:#ddd6fe;
- border:1px solid #ffffff20;border-radius:12px;
- padding:12px;font-size:10px;outline:none;resize:vertical;
-}
-.admin button{
- background:linear-gradient(90deg,#7c3aed,#c026d3);
- color:white;padding:13px 17px;border-radius:10px;
- font-weight:800;font-size:11px;margin-top:10px;
-}
-.admin button:hover{filter:brightness(1.2)}
-.admin small{display:block;color:var(--muted);font-size:10px;line-height:1.8;margin-top:10px}
-#feedback{font-size:11px;margin-top:10px}
-@keyframes up{
- from{opacity:0;transform:translateY(15px)}
- to{opacity:1;transform:translateY(0)}
-}
-@media(max-width:550px){
- .container{padding:17px 13px 40px}
- .main{padding:17px}
- .stats{gap:7px}
- .stat{padding:12px 9px}
- .stat strong{font-size:22px}
- .stat small{font-size:9px}
- .header{margin-bottom:30px}
- .info{gap:7px}
- .result h2{font-size:21px}
-}
+.info strong{font-size:11px;overflow-wrap:anywhere}
+.empty{text-align:center;padding:38px 10px;color:#aaa5c0;font-size:11px}
+.empty .big{font-size:38px;margin-bottom:12px}
+.empty b{display:block;color:white;margin-bottom:8px}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:17px}
+.rule{border:1px solid #ffffff15;background:#ffffff06;border-radius:13px;padding:15px}
+.rule b{display:block;font-size:11px;margin-bottom:7px}
+.rule small{font-size:10px;color:#aaa5c0;line-height:1.7}
+.note{margin-top:17px;padding:13px;border-radius:12px;background:#ffffff0c;font-size:10px;line-height:1.8;color:#ddd5e8}
+footer{text-align:center;padding:28px 5px;color:#77718e;font-size:10px;line-height:2}
+footer b{color:#c4b5fd;letter-spacing:1px}
+@keyframes up{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:550px){.container{padding:17px 12px}.main{padding:16px}.stats{gap:7px}.stat{padding:12px 8px}.stat strong{font-size:22px}.stat small{font-size:8px}.result h2{font-size:20px}}
 </style>
 </head>
 <body>
 <div class="container">
-
-<header class="header">
+<header>
  <div class="brand">
   <div class="logo">✦</div>
-  <div>
-   <strong>GRIASTA SCHOOL</strong>
-   <small>DIGITAL LEARNING SYSTEM</small>
-  </div>
+  <div><b>GRIASTA SCHOOL</b><small>DIGITAL LEARNING SYSTEM</small></div>
  </div>
  <div class="year">2026 / 2027</div>
 </header>
@@ -226,294 +82,364 @@ textarea{
 <section class="hero">
  <div class="eyebrow">OFFICIAL STUDENT ANNOUNCEMENT</div>
  <h1>REMEDIAL <span>CHECKER</span></h1>
- <p>
-  SUMATIF AKHIR SEMESTER GANJIL<br>
-  MATA PELAJARAN INFORMATIKA • KELAS VII
- </p>
+ <p>SUMATIF AKHIR SEMESTER GANJIL<br>MATA PELAJARAN INFORMATIKA • KELAS VII<br>SMP PGRI 8 DENPASAR</p>
  <div class="divider"></div>
  <p>Periksa status remedial Anda melalui pencarian data peserta didik.</p>
 </section>
 
 <section class="stats">
- <div class="stat">
-  <div class="icon">👥</div>
-  <strong id="total">0</strong>
-  <small>TOTAL PESERTA</small>
- </div>
- <div class="stat">
-  <div class="icon">📝</div>
-  <strong id="remedial">0</strong>
-  <small>REMEDIAL</small>
- </div>
- <div class="stat">
-  <div class="icon">🏆</div>
-  <strong id="lulus">0</strong>
-  <small>TIDAK REMEDIAL</small>
- </div>
+ <div class="stat"><div class="ico">👥</div><strong id="total">0</strong><small>TOTAL PESERTA</small></div>
+ <div class="stat"><div class="ico">📝</div><strong id="remedial">0</strong><small>REMEDIAL</small></div>
+ <div class="stat"><div class="ico">🏆</div><strong id="lulus">0</strong><small>TIDAK REMEDIAL</small></div>
 </section>
 
 <main class="main">
- <div class="section-title">🔎 CEK STATUS PESERTA</div>
- <div class="subtitle">
-  Masukkan NIS atau nama lengkap untuk melihat hasil pengumuman.
- </div>
-
- <div class="searchbox">
+ <div class="section-title">⌕ CEK STATUS PESERTA</div>
+ <div class="subtitle">Masukkan NIS atau nama lengkap untuk melihat hasil pengumuman.</div>
+ <div class="search">
   <span>⌕</span>
-  <input id="search" type="text"
-   placeholder="Cari nama siswa atau NIS..."
-   autocomplete="off">
+  <input id="query" placeholder="Cari nama siswa atau NIS..." autocomplete="off">
  </div>
-
  <div class="filters">
   <select id="kelas">
    <option value="">SEMUA KELAS</option>
-   <option>EC. 7.1</option>
-   <option>EC. 7.2</option>
-   <option>EC. 7.3</option>
-   <option>EC. 7.4</option>
-   <option>7.5</option>
-   <option>7.6</option>
-   <option>7.7</option>
-   <option>7.8</option>
+   <option>EC. 7.1</option><option>EC. 7.2</option>
+   <option>EC. 7.3</option><option>EC. 7.4</option>
+   <option>7.5</option><option>7.6</option>
+   <option>7.7</option><option>7.8</option>
   </select>
-  <button class="clear" onclick="resetSearch()">RESET</button>
+  <button class="reset" onclick="resetSearch()">RESET</button>
  </div>
-
- <div class="result-area" id="result">
-  <div class="empty">
-   <div class="big">🔍</div>
-   <strong>SIAP UNTUK MENCARI?</strong>
-   Masukkan NIS atau nama peserta didik di atas.
-  </div>
+ <div id="result">
+  <div class="empty"><div class="big">🔍</div><b>SIAP UNTUK MENCARI?</b>Masukkan NIS atau nama peserta didik di atas.</div>
  </div>
-
  <div class="rules">
-  <div class="rule">
-   <strong style="color:#4ade80">✓ TIDAK REMEDIAL</strong>
-   <small>Peserta didik dengan nilai minimal 80 dinyatakan tidak remedial.</small>
-  </div>
-  <div class="rule">
-   <strong style="color:#fb7185">! REMEDIAL</strong>
-   <small>Peserta didik dengan nilai di bawah 80 wajib mengikuti remedial.</small>
-  </div>
+  <div class="rule"><b style="color:#4ade80">✓ TIDAK REMEDIAL</b><small>Nilai 80–100. Peserta didik telah memenuhi kriteria ketuntasan.</small></div>
+  <div class="rule"><b style="color:#fb7185">! REMEDIAL</b><small>Nilai 0–79. Peserta didik wajib mengikuti kegiatan remedial.</small></div>
  </div>
-
- <div class="note">
-  <b>INFORMASI:</b><br>
-  Penentuan status remedial dilakukan berdasarkan nilai SAS Informatika.
-  Nilai asli tidak ditampilkan dalam halaman pengumuman ini.
-  Bagi peserta didik yang belum memiliki nilai, silakan menghubungi guru mata pelajaran.
- </div>
+ <div class="note"><b>INFORMASI PENTING</b><br>Pengumuman ini menggunakan hasil SAS Informatika. Nilai asli tidak ditampilkan. Peserta didik yang belum memiliki nilai harap menghubungi guru mata pelajaran.</div>
 </main>
 
-<details class="admin">
- <summary>⚙ PANEL IMPORT DATA PESERTA (ADMIN)</summary>
- <textarea id="dataInput" placeholder="Paste seluruh data tabel dari Excel/Google Sheets di sini..."></textarea>
- <button onclick="importData()">IMPORT DATA PESERTA</button>
- <button onclick="clearData()" style="background:#7f1d1d">HAPUS DATA LOKAL</button>
- <div id="feedback"></div>
- <small>
-  Format kolom: No, Kelas, No. Peserta, NIS, Nama,
-  Tanggal Ujian, Waktu Pengumpulan, Nilai.<br>
-  Data tersimpan di browser ini menggunakan localStorage.
-  Pastikan data yang diimpor berasal dari sumber resmi.
- </small>
-</details>
-
-<footer class="footer">
- <b>SMP PGRI 8 DENPASAR</b><br>
- INFORMATIKA • ACADEMIC YEAR 2026/2027<br>
- © 2026 GRIASTA DIGITAL LEARNING SYSTEM
-</footer>
+<footer><b>SMP PGRI 8 DENPASAR</b><br>INFORMATIKA • ACADEMIC YEAR 2026/2027<br>© 2026 GRIASTA DIGITAL LEARNING SYSTEM</footer>
 </div>
 
 <script>
-const KEY = "GRIASTA_REMEDIAL_2026";
-const KKM = 80;
+// DATABASE RESMI PESERTA DIDIK
+// Format: kelas | NIS | nama | nilai SAS
+const raw = `
+EC. 7.1|6814|Angeline Epihifani Dewi Agira|92
+EC. 7.1|6815|Ardafa Kadek Saqi Maulana|50
+EC. 7.1|6816|Aruna Adi Candra|76
+EC. 7.1|6817|Dimas Ascha Pratama|64
+EC. 7.1|6818|Evelyn Kangge Indrawan|78
+EC. 7.1|6819|I Gede Juna Wahyu Radithya Darma Putra|64
+EC. 7.1|6820|I Gusti Agung Kinsey Naranya Dianra|86
+EC. 7.1|6821|Ida Bagus Komang Permana Iswara Saputra|40
+EC. 7.1|6822|Marcello Kenzhin Huanggara|84
+EC. 7.1|6823|Naysa Putri Setiawan|96
+EC. 7.1|6824|Ni Kadek Frita Yuna Wulandari|42
+EC. 7.1|6825|Ni Kadek Tania Laksita Idelia|76
+EC. 7.1|6826|Ni Putu Arya Wasistha Nareswari|94
+EC. 7.1|6827|Ni Putu Linda Kirana Maheswari|90
+EC. 7.1|6828|Ni Wayan Nagitha Gayatri|76
+EC. 7.1|6829|Pignatelly Novita Ija|54
+EC. 7.1|6830|Putu Azka Aldric Dinatha|74
+EC. 7.1|6831|Putu Bagus Rangga Deva Prawira|54
+EC. 7.1|6832|Putu Ganenra Antara|66
+EC. 7.1|6833|Putu Raditya Pratama|64
+EC. 7.1|6834|Rebecca Evangelia Ho|78
+EC. 7.1|6835|Sang Ayu Ketut Citra Lestari Dewi|56
+EC. 7.2|6836|Abigail Aiden Rafaella|72
+EC. 7.2|6837|Adhelya Prita Nugraha|84
+EC. 7.2|6838|Anak Agung Gede Putra Vijyaracsi Buana Vedanta|78
+EC. 7.2|6839|Anak Agung Istri Warma Iswari|68
+EC. 7.2|6840|Anak Agung Made Anindita Gayatri|66
+EC. 7.2|6841|Desak Arumi Indira Gunawati Cipta|70
+EC. 7.2|6842|Diandra Kirana|80
+EC. 7.2|6843|Erlangga Fitrah Efendi|84
+EC. 7.2|6844|Fico Danendra Putra Hermansyah|68
+EC. 7.2|6845|Gusti Ayu Komang Puspa Anjani|56
+EC. 7.2|6846|I Gusti Ayu Agung Istri Maheswari|82
+EC. 7.2|6847|I Gusti Dimas Arjun Prabawa|72
+EC. 7.2|6848|I Nyoman Tri Candra Buana|86
+EC. 7.2|6849|I Putu Arya Radhika Suputra|66
+EC. 7.2|6850|I Putu Jio Dananta Suputra|60
+EC. 7.2|6851|Kadek Ghevino Adhiva Zhody|80
+EC. 7.2|6852|I Kadek Sapta Adinatha Gama Mahadiputra|76
+EC. 7.2|6853|Ketut Joevan Prayoga Kurniawan|60
+EC. 7.2|6854|Made Dimas Arya Yudhistira|74
+EC. 7.2|6855|Mozza Putra Riyanto|82
+EC. 7.2|6856|Pande Nyoman Anantha Hardy Saputra|84
+EC. 7.2|6857|Sherina Cris Sakinah|70
+EC. 7.3|6858|Aiko Okta Yudha|56
+EC. 7.3|6859|Dewa Gede Hari Janar Dana Adnyana|72
+EC. 7.3|6860|Gede Adhigana Parwata|90
+EC. 7.3|6861|Gede Bayanka Putra Nugraha|64
+EC. 7.3|6862|I Putu Febry Sulyarta|88
+EC. 7.3|6863|I Putu Gede Edwan Raharya Dika|92
+EC. 7.3|6864|I Putu Saka Giliantara Putra Yasa|74
+EC. 7.3|6865|I Wayan Azka Ginthana Pranaja|64
+EC. 7.3|6866|I Wayan Radika Dio Utama|88
+EC. 7.3|6867|Jessie Meidie Rachmania|98
+EC. 7.3|6868|Kayla Nada Kamalia|70
+EC. 7.3|6869|Komang Krishna Ade Chandra|52
+EC. 7.3|6870|Ni Komang Vania Ayunda Kirani|96
+EC. 7.3|6871|Ni Luh Kaori Sakura Dewi|60
+EC. 7.3|6872|Ni Putu Ayu Diandra Putri|66
+EC. 7.3|6873|Ni Putu Ayu Manik Sari|84
+EC. 7.3|6874|Ni Putu Dinarka Dita Pasupati|86
+EC. 7.3|6875|Ni Putu Indira Kinaria Tini|78
+EC. 7.3|6876|Ni Putu Sri Intan Pujayanti|78
+EC. 7.3|6877|Nicholas Fabian Yusuf|90
+EC. 7.3|6878|Putu Alya Nandita Chandani|82
+EC. 7.3|6879|Putu Ayu Artha Vina Cynara|64
+EC. 7.4|6880|Angeli Aulia Filandi|84
+EC. 7.4|6881|Farah Aulia|62
+EC. 7.4|6882|Gede Mantra Dana Prabawa|48
+EC. 7.4|6883|Gede Raditya Attila Darma|86
+EC. 7.4|6884|I Dewa Made Revananta Aditya|64
+EC. 7.4|6885|I Gede Radhitya Wirasana|64
+EC. 7.4|6886|I Gusti Ngurah Agung Kartika Adhyasa|68
+EC. 7.4|6887|I Made Tristan Adhi Kusuma|82
+EC. 7.4|6888|I Putu Bagus Gading Saputra|68
+EC. 7.4|6889|Kazuhiko Felizio Fang|60
+EC. 7.4|6890|Komang Delta Nalini Janitra|92
+EC. 7.4|6891|Ni Kadek Dwik Antari|84
+EC. 7.4|6892|Ni Komang Rukmini Dewi|76
+EC. 7.4|6894|Putu Agus Prasetya Utama|52
+EC. 7.4|6895|Putu Naina Kirana Santi|92
+EC. 7.4|6896|Putu Nindya Sastra Putri|78
+EC. 7.4|6897|Putu Vindita Anindya Putri Dwipayana|96
+EC. 7.4|6898|Rhesya Azzahra Putri|92
+EC. 7.4|6899|Windy Adifa Sasikirana|72
+EC. 7.4|6900|Zain Aufa Zulfikar|70
+7.5|6901|Abriella Zahra Putri Valerieyan|72
+7.5|6902|Aira Hevindra Khanza|98
+7.5|6903|Ajeng Rahma Tania|64
+7.5|6904|Andini Herdinara Kezhia|72
+7.5|6905|Andrianus Derian Elfano|60
+7.5|6906|Angelina Malaof Salem|82
+7.5|6907|Anyelir Sinara Heaven|68
+7.5|6908|Aska Raditya Putra|88
+7.5|6909|Azka Rapandra Aprilio|74
+7.5|6910|Berbelina Risda Adonis|44
+7.5|6911|Clara Natania Tanifan|76
+7.5|6912|Dafa Rizky Pratama|72
+7.5|6913|Dafa Wahyu Siswanto|50
+7.5|6914|David Narendra Dwi Arya Sutha|70
+7.5|6915|Eveline Concetta Christine|76
+7.5|6916|I Gede Putu Raditya Girinatha|86
+7.5|6917|I Gede Wira Satya Wiguna|52
+7.5|6918|I Gusti Agung Bagus Weda Kusuma|62
+7.5|6919|I Gusti Agus Sastra Wijaya|46
+7.5|6920|I Gusti Ngurah Wira Pujadinata|70
+7.5|6921|I Gusti Putu Alvin Ganendra|70
+7.5|6922|I Kadek Anggarata Dwi Atmaja|44
+7.5|6923|I Kadek Arya Bawa Pedana|48
+7.5|6924|I Kadek Denis Adhia Yoga|88
+7.5|6925|Ivander Nathan Amanta|58
+7.5|6926|Kenzi Darian Asandhi|
+7.5|6927|Luh Anggun Kazumi|70
+7.5|6928|Luh Ayu Artini|46
+7.5|6929|Luh Juni Reditiani|58
+7.5|6930|Maryo Salem|52
+7.5|6931|Nadya Vebriana Tanaya|76
+7.5|6932|Ni Gusti Ayu Putu Adnyani Putri|52
+7.5|6933|Ni Kadek Arry Sintya Dewi|54
+7.5|6934|Ni Kadek Dera Anindya Dharmaputri|80
+7.5|6935|Ni Kadek Dhea Adelia Oktariani|68
+7.5|6936|Putu Sri Devinta Setiadi|98
+7.5|6937|Siprianus Christian Alexandro Anggara Parera|70
+7.6|6938|Aprilia Puspitasari|74
+7.6|6939|Ara Cinta Almira|72
+7.6|6940|Aura Mauliddia Kamelia|42
+7.6|6941|Ayu Sekar Wangi|50
+7.6|6942|Dyazka Rahadian Nezar|48
+7.6|6943|Gede Juna Angga Praditya|66
+7.6|6944|I Gde Nyoman Skye Veda Adhikara|
+7.6|6945|I Gede Praditya|44
+7.6|6946|I Kadek Deva Dwi Anandra|70
+7.6|6947|I Made Adi Prabawa Kori|64
+7.6|6948|I Made Artha Putra Wibawa|66
+7.6|6949|I Made Dimas Anggara Putera|46
+7.6|6950|I Made Krisna Dipayana|58
+7.6|6951|Ida Bagus Made Prema Kanaya Putra Kemenuh|72
+7.6|6952|Irsyad Firman Ardyansyah|78
+7.6|6953|Jayden Oswald Panggabean|64
+7.6|6954|Kadek Krisna Dewi Haryadi|62
+7.6|6955|Kenzo Tristan Wibowo|66
+7.6|6956|Kitaro Tan Ismar Putra Santoso|46
+7.6|6957|Komang Bayu Wiraguna|54
+7.6|6958|Komang Ratih Arista Dewi|60
+7.6|6959|Leony Hikaru Pranoto|60
+7.6|6960|Marcel Imanuel Santoso|60
+7.6|6961|Naomi Niken Larasati|52
+7.6|6962|Ni Kadek Setianada Putri Quinnara|48
+7.6|6963|Ni Kadek Vidiani Aristia Putri|64
+7.6|6964|Ni Kadek Yuna Pramestya Swari|68
+7.6|6965|Ni Ketut Gita Citra Cahyani|76
+7.6|6966|Ni Komang Ayu Sri Wardani|52
+7.6|6967|Ni Komang Indiyani Putri Parwati|66
+7.6|6968|Ni Komang Shanty Indah Triana|50
+7.6|6969|Ni Luh Casy Mayla Putri|64
+7.6|6970|Ni Luh Eka Ari Indrayanti|64
+7.6|6971|Putu Kenzie Aryanatha Ade Saputra|34
+7.6|6972|Rafardhan Attala Budiman|52
+7.6|6973|Yohana Christiani Dewi|72
+7.6|6974|Zahrotus Shifa Ahlam Qolbi|52
+7.7|6975|Azzahra Aliyul Adim|56
+7.7|6976|Bunga Bilqis Aulia|62
+7.7|6977|Chika Agna Octaviani|86
+7.7|6978|Earlyta Arsifa Salsabilla|82
+7.7|6979|Gede Mahayana Kencana|80
+7.7|6980|Hana Silvia Naswa|58
+7.7|6981|I Gede Eka Krisna Putrayasa|70
+7.7|6982|I Gede Maheswara Apta Danendra|70
+7.7|6983|I Kadek Gangga Mahadika|54
+7.7|6984|I Kadek Ryan Pradistya|68
+7.7|6985|I Komang Satya Wirasana|60
+7.7|6986|I Nyoman Prama Satya Wijaya|68
+7.7|6987|I Putu Bryan Ganendra Pramadana|66
+7.7|6988|I Putu Dava Pramana|66
+7.7|6989|I Putu Dipa Aditya Putra|54
+7.7|6990|I Putu Raffa Febrio|56
+7.7|6991|Ida Ayu Putu Witary Antini|56
+7.7|6992|Ida Bagus Dendra Suputra Kemenuh|74
+7.7|6993|Jauza Kamilia Rusydah|70
+7.7|6994|Kadek Adhyasta Natha Daniswara|66
+7.7|6995|Kadek Agatha Satya Parameswari|94
+7.7|6996|Kadek Deril Weasya Wardana|90
+7.7|6997|Kadek Jeny Pradewi Wulandari|54
+7.7|6998|Kadek Rama Dwipayana|80
+7.7|6999|Maulana Azka Anshari|64
+7.7|7000|Muhammad Al Bilal Romadhon|52
+7.7|7001|Muhammad Daffa Alvian|54
+7.7|7002|Ni Luh Kirana Angripta Dewi|82
+7.7|7003|Ni Luh Putu Sri Jayanegari|70
+7.7|7004|Ni Made Ayu Kusuma Dewi|56
+7.7|7005|Ni Made Krisna Widiastari|60
+7.7|7006|Ni Made Rupy Andani|100
+7.7|7007|Ni Nyoman Kartiningsih|82
+7.7|7008|Ni Nyoman Wiswarani Paramita|76
+7.7|7009|Ni Putu Cahya Kirana|90
+7.7|7010|Ni Putu Qamita Utami|92
+7.7|7011|Putu Sefira Cantika Putri|78
+7.8|7013|A.A. Lanang Wibawa Darsana|80
+7.8|7014|Davin Yudha Pratama|64
+7.8|7015|Dewa Kade Pradipta Wedatama|78
+7.8|7016|Dian Mirah Mahadewi|78
+7.8|7017|Dio Brian Abimanyu|84
+7.8|7018|Kadek Candrika Sahana|74
+7.8|7019|Kadek Kanaya Natania Wirawan|68
+7.8|7020|Komang Yoga Krisna Putra|70
+7.8|7021|Maulana Falendra Azzahla|52
+7.8|7022|Meysa Yugi Nadirti|56
+7.8|7023|Mita Setiawati|54
+7.8|7024|Muhammad Farid Firdaus|96
+7.8|7025|Nafa Nuraėni Al-Farizqi|54
+7.8|7026|Ni Kadek Ayu Sri Astuti|70
+7.8|7027|Ni Nyoman Krisna Pawitrani|76
+7.8|7028|Ni Putu Dita Suariadani|66
+7.8|7029|Ni Putu Jessy Armini Putri|52
+7.8|7030|Ni Putu Mika Ariastiti|52
+7.8|7031|Ni Putu Sri Darmayanti|92
+7.8|7033|Ni Wayan Giesta Adi Santika|60
+7.8|7034|Ni Wayan Intan Cahyani Dewi|76
+7.8|7035|Nyoman Agus Giri Kanaya|48
+7.8|7036|Pande Kadek Winatta Danendra|66
+7.8|7037|Pande Ketut Raditya Wiratmaja|70
+7.8|7038|Putu Charessa Ayunda Naraya Shena|58
+7.8|7039|Putu Desta Arya Sudarta|62
+7.8|7040|Putu Radya Tama|50
+7.8|7041|Putu Reva Dinata Pratama Putra|74
+7.8|7042|Putu Sapta Meru Mahottama|80
+7.8|7043|Ragil Dimas Ananta Putra|66
+7.8|7044|Samsudin Nur|74
+7.8|7045|Sang Made Randika Prima Jaya|96
+7.8|7046|Titan Tiyo Ardiyansyah|62
+7.8|7047|Zilan Fikri Alkahfi|88
+7.8|7048|Gede Agastya Vedhastama|92
+`;
 
-let students = [];
-try {
- students = JSON.parse(localStorage.getItem(KEY) || "[]");
-} catch(e) {
- students = [];
-}
+const students = raw.trim().split("\n").map(line=>{
+ const [kelas,nis,nama,nilai]=line.split("|");
+ return {kelas,nis,nama,nilai:nilai===""?null:Number(nilai)};
+});
 
-const $ = id => document.getElementById(id);
+const KKM=80;
+const $=id=>document.getElementById(id);
 
-function save(){
- localStorage.setItem(KEY,JSON.stringify(students));
-}
-
-function updateStats(){
+function stats(){
  $("total").textContent=students.length;
- $("remedial").textContent=students.filter(s=>s.score!==null&&s.score<KKM).length;
- $("lulus").textContent=students.filter(s=>s.score!==null&&s.score>=KKM).length;
+ $("remedial").textContent=students.filter(s=>s.nilai!==null&&s.nilai<KKM).length;
+ $("lulus").textContent=students.filter(s=>s.nilai!==null&&s.nilai>=KKM).length;
 }
 
-function normalizeClass(value){
- return value.trim().toUpperCase().replace(/\s+/g," ");
-}
-
-function importData(){
- const raw=$("dataInput").value.trim();
- if(!raw){
-  feedback("Masukkan data terlebih dahulu.","#fb7185");
-  return;
- }
-
- const lines=raw.split(/\r?\n/);
- let imported=[];
- let skipped=0;
-
- lines.forEach(line=>{
-  const c=line.split("\t");
-  if(c.length<8)return;
-
-  const nis=(c[3]||"").trim();
-  const name=(c[4]||"").trim();
-  const kelas=normalizeClass(c[1]||"");
-  const scoreText=(c[7]||"").trim();
-
-  if(!/^\d+$/.test(nis) || !name ||
-     !/^(EC\.\s*)?7\.[1-8]$/.test(kelas)){
-   return;
-  }
-
-  const score=scoreText===""?null:Number(scoreText);
-  if(score!==null && (!Number.isFinite(score)||score<0||score>100)){
-   skipped++;
-   return;
-  }
-
-  imported.push({
-   nis,
-   name,
-   kelas:kelas.replace(/^EC\s*/,"EC. ").replace(/EC\.\s*\./,"EC."),
-   score
-  });
- });
-
- if(imported.length===0){
-  feedback("Tidak ada data valid. Pastikan format kolom benar.","#fb7185");
-  return;
- }
-
- // Gabungkan berdasarkan NIS, sehingga impor ulang tidak menggandakan siswa.
- const map=new Map(students.map(s=>[s.nis,s]));
- imported.forEach(s=>map.set(s.nis,s));
- students=Array.from(map.values());
-
- save();
- updateStats();
- feedback("Berhasil memuat "+imported.length+
-  " data. Data tersimpan: "+students.length+
-  ". Baris tidak valid: "+skipped,"#4ade80");
- $("dataInput").value="";
- render();
-}
-
-function feedback(message,color){
- $("feedback").style.color=color;
- $("feedback").textContent=message;
-}
-
-function resetSearch(){
- $("search").value="";
- $("kelas").value="";
- render();
- $("search").focus();
-}
-
-function render(){
- const q=$("search").value.trim().toLowerCase();
- const k=$("kelas").value;
-
- if(!q && !k){
-  $("result").innerHTML=`
-   <div class="empty">
-    <div class="big">🔍</div>
-    <strong>SIAP UNTUK MENCARI?</strong>
-    Masukkan NIS atau nama peserta didik di atas.
-   </div>`;
-  return;
- }
-
- const matches=students.filter(s=>{
-  const text=(s.name+" "+s.nis).toLowerCase();
-  return (!q||text.includes(q))&&(!k||s.kelas===k);
- });
-
- if(!matches.length){
-  $("result").innerHTML=`
-   <div class="empty">
-    <div class="big">📭</div>
-    <strong>DATA TIDAK DITEMUKAN</strong>
-    Periksa kembali NIS, nama, atau pilihan kelas.
-   </div>`;
-  return;
- }
-
- if(matches.length>10){
-  $("result").innerHTML=`
-   <div class="empty">
-    <div class="big">🔎</div>
-    <strong>${matches.length} DATA DITEMUKAN</strong>
-    Persempit pencarian dengan memasukkan NIS atau nama lebih lengkap.
-   </div>`;
-  return;
- }
-
- $("result").innerHTML=matches.map(s=>{
-  let type,title,desc,icon;
-
-  if(s.score===null){
-   type="pending";
-   title="BELUM ADA NILAI";
-   desc="Status Anda belum dapat ditentukan. Silakan hubungi guru mata pelajaran.";
-   icon="⏳";
-  }else if(s.score<KKM){
-   type="fail";
-   title="ANDA WAJIB REMEDIAL";
-   desc="Anda perlu mengikuti kegiatan remedial SAS Informatika. Silakan perhatikan informasi lanjutan dari guru mata pelajaran.";
-   icon="!";
-  }else{
-   type="success";
-   title="TIDAK REMEDIAL";
-   desc="Selamat! Anda telah memenuhi kriteria ketuntasan. Anda tidak perlu mengikuti remedial SAS Informatika.";
-   icon="✓";
-  }
-
-  return `
-   <div class="result ${type}">
-    <div class="result-top">
-     <div class="status-icon">${icon}</div>
-     <div class="status-tag">${s.kelas}</div>
-    </div>
-    <h2>${title}</h2>
-    <p>${desc}</p>
-    <div class="info">
-     <div><small>NAMA PESERTA DIDIK</small><strong>${escapeHTML(s.name)}</strong></div>
-     <div><small>NIS</small><strong>${escapeHTML(s.nis)}</strong></div>
-     <div><small>KELAS</small><strong>${escapeHTML(s.kelas)}</strong></div>
-     <div><small>TAHUN AJARAN</small><strong>2026/2027</strong></div>
-    </div>
-   </div>`;
- }).join("");
-}
-
-function escapeHTML(str){
- return String(str).replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",
-  '"':"&quot;","'":"&#39;"
+function esc(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  }[c]));
 }
 
-$("search").addEventListener("input",render);
-$("kelas").addEventListener("change",render);
+function render(){
+ const q=$("query").value.trim().toLowerCase();
+ const k=$("kelas").value;
 
-updateStats();
-render();
+ if(!q&&!k){
+  $("result").innerHTML='<div class="empty"><div class="big">🔍</div><b>SIAP UNTUK MENCARI?</b>Masukkan NIS atau nama peserta didik di atas.</div>';
+  return;
+ }
+
+ const found=students.filter(s=>
+  (!q||(s.nis.includes(q)||s.nama.toLowerCase().includes(q)))&&
+  (!k||s.kelas===k)
+ );
+
+ if(!found.length){
+  $("result").innerHTML='<div class="empty"><div class="big">📭</div><b>DATA TIDAK DITEMUKAN</b>Periksa kembali nama atau NIS Anda.</div>';
+  return;
+ }
+
+ if(found.length>10){
+  $("result").innerHTML=`<div class="empty"><div class="big">🔎</div><b>${found.length} DATA DITEMUKAN</b>Persempit pencarian dengan memasukkan nama lebih lengkap atau NIS.</div>`;
+  return;
+ }
+
+ $("result").innerHTML=found.map(s=>{
+  let type,title,desc,icon;
+  if(s.nilai===null){
+   type="pending";title="BELUM ADA NILAI";icon="⏳";
+   desc="Status Anda belum dapat ditentukan. Silakan hubungi guru mata pelajaran.";
+  }else if(s.nilai<KKM){
+   type="fail";title="ANDA WAJIB REMEDIAL";icon="!";
+   desc="Anda perlu mengikuti kegiatan remedial SAS Informatika. Silakan perhatikan informasi lanjutan dari guru mata pelajaran.";
+  }else{
+   type="success";title="TIDAK REMEDIAL";icon="✓";
+   desc="Selamat! Anda telah memenuhi kriteria ketuntasan. Anda tidak perlu mengikuti remedial SAS Informatika.";
+  }
+
+  return `<div class="result ${type}">
+   <div class="top"><div class="status-icon">${icon}</div><div class="tag">${esc(s.kelas)}</div></div>
+   <h2>${title}</h2><p>${desc}</p>
+   <div class="info">
+    <div><small>NAMA PESERTA DIDIK</small><strong>${esc(s.nama)}</strong></div>
+    <div><small>NIS</small><strong>${esc(s.nis)}</strong></div>
+    <div><small>KELAS</small><strong>${esc(s.kelas)}</strong></div>
+    <div><small>TAHUN AJARAN</small><strong>2026/2027</strong></div>
+   </div>
+  </div>`;
+ }).join("");
+}
+
+function resetSearch(){
+ $("query").value="";
+ $("kelas").value="";
+ render();
+ $("query").focus();
+}
+$("query").addEventListener("input",render);
+$("kelas").addEventListener("change",render);
+stats();
 </script>
 </body>
 </html>
